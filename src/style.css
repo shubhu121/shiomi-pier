@@ -1,0 +1,52 @@
+:root { color-scheme: dark; font-family: Arial, "Yu Gothic", Meiryo, sans-serif; background: #070909; color: #e1e3db; }
+* { box-sizing: border-box; }
+html, body, #player { width: 100%; height: 100%; margin: 0; overflow: hidden; }
+#player { position: relative; isolation: isolate; background: #070909; }
+#viewfinder { position: absolute; inset: 0; overflow: hidden; background: #050707; }
+#scene { display: block; width: 100%; height: 100%; touch-action: none; cursor: grab; }
+#scene:active { cursor: grabbing; }
+#player.idle #scene { cursor: none; }
+.osd { position: absolute; inset: 0; pointer-events: none; color: rgba(237,239,228,.86); font-size: clamp(.75rem,1.13vw,1.1rem); font-weight: 600; line-height: 1.24; font-variant-numeric: tabular-nums; text-shadow: 1px 0 1px #a5a5a152, -1px 0 1px #777b7a77, 0 1px 3px #000; user-select: none; }
+.corner { position: absolute; }
+.upper { top: max(3.0%,env(safe-area-inset-top)); }
+.lower { bottom: max(2.6%,env(safe-area-inset-bottom)); }
+.left { left: max(2.4%,env(safe-area-inset-left)); }
+.right { right: max(2.4%,env(safe-area-inset-right)); text-align: right; }
+.readout { display: flex; align-items: center; gap: .39em; line-height: 1.35; }
+.readout.sub { margin-top: .13em; font-size: .94em; }
+#rec-lamp { display: inline-block; width: .52em; height: .52em; border-radius: 50%; background: #c52d28; box-shadow: 0 0 .23em #b7201b80; }
+#rec-lamp.dim { opacity: .46; }
+.sp { border: 1px solid currentColor; line-height: 1; font-weight: 500; padding: .03em .13em; margin-left: .18em; }
+.battery { position: relative; width: 1.61em; height: .64em; border: 1px solid currentColor; margin-right: .17em; }
+.battery::after { content: ""; position: absolute; right: -.18em; top: 20%; height: 60%; width: .12em; background: currentColor; }
+.battery i { display: block; margin: .10em; height: calc(100% - .20em); width: 70%; background: repeating-linear-gradient(90deg,currentColor 0 .28em,transparent .28em .37em); }
+#meter { margin-top: .08em; }
+.zoom { display: flex; gap: .30em; align-items: center; font: 600 .9em/1 "Courier New",monospace; }
+.scale { width: 4.6em; height: .63em; position: relative; border-inline: 1px solid currentColor; }
+.scale::before { content: ""; position: absolute; inset: 48% .2em auto; border-top: 1px dashed currentColor; }
+.scale i { position: absolute; width: .15em; height: .64em; left: 16%; top: -.02em; background: currentColor; }
+#loading { position: absolute; inset: 0; display: grid; place-content: center; grid-auto-flow: column; gap: .15em; background: #090d0e; color: #b6bcb4; font: .9rem/1.5 "Courier New",monospace; text-align: center; padding: 2rem; }
+#loading[hidden], [hidden] { display: none !important; }
+#transport-zone { position: absolute; bottom: max(2%,env(safe-area-inset-bottom)); left: 50%; display: grid; place-items: center; transform: translateX(-50%); }
+button { appearance: none; font: inherit; cursor: pointer; }
+#reveal { padding: .65rem .9rem; background: transparent; color: #f0f1e4bd; border: 0; font: .75rem/1.2 Arial,sans-serif; text-shadow: 0 1px 4px #000; transition: opacity .3s; }
+#player.idle #reveal { opacity: 0; }
+#reveal:hover, #reveal:focus-visible, #player.idle #reveal:focus-visible { opacity: 1; }
+#transport { display: flex; align-items: center; gap: .34rem; padding: .22rem .42rem; background: rgba(16,20,20,.89); border: 1px solid #737c7357; border-radius: .4rem; box-shadow: 0 2px 12px #0005; }
+#transport button { display: grid; place-content: center; width: 2.5rem; height: 2.5rem; padding: 0; border: 0; border-radius: .20rem; background: transparent; color: #dce0d5; }
+#transport button:hover { background: #ffffff19; }
+#transport button[aria-pressed="true"] { color: #f4cf91; }
+.icon svg { width: 1.21rem; height: 1.21rem; display: block; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+#scrub { accent-color: #cad0c2; width: clamp(5rem,12vw,10rem); height: 1.8rem; cursor: pointer; }
+:focus-visible { outline: 2px solid #d9dac7; outline-offset: 2px; }
+.sr-only { position: absolute; overflow: hidden; clip-path: inset(50%); width: 1px; height: 1px; white-space: nowrap; }
+@media (max-aspect-ratio: 1/1) {
+  #viewfinder { inset: 50% 0 auto; transform: translateY(-50%); aspect-ratio: 16 / 10; }
+  #transport-zone { bottom: max(1.35rem,env(safe-area-inset-bottom)); }
+  #player.idle #reveal { opacity: .65; }
+  .osd { font-size: clamp(.64rem,2.55vw,.86rem); }
+}
+@media (max-height: 480px) and (min-aspect-ratio: 1/1) {
+  #transport-zone { bottom: .45rem; }
+  .osd { font-size: .68rem; }
+}

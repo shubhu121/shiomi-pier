@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#080b0b">
+  <meta name="description" content="Ride the first bus to Shiomi Pier in the blue light before dawn. A hand-built, real-time Three.js short.">
+  <title>Shiomi Pier · 05:46 AM</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/src/style.css">
+</head>
+<body>
+  <main id="player" aria-label="Shiomi Pier · 05:46 AM">
+    <h1 class="sr-only">Shiomi Pier · 05:46 AM</h1>
+    <div id="viewfinder">
+      <canvas id="scene" aria-label="A rain-soaked bus carries a passenger through the waking streets to a ferry pier. Drag to look around."></canvas>
+      <div class="osd" aria-hidden="true">
+        <div class="corner upper left">
+          <div class="readout"><i id="rec-lamp"></i><span lang="ja" id="rec-label">録画</span><span class="sp">SP</span></div>
+          <div class="readout sub"><i class="battery"><i></i></i><span lang="ja" id="remaining">残42分</span></div>
+        </div>
+        <div class="corner upper right">
+          <div id="timecode">0:00:00:00</div>
+          <div id="meter">AUTO</div>
+        </div>
+        <div class="corner lower left"><div>2026.11.28</div><div id="clock">AM 05:46:00</div></div>
+        <div class="corner lower right zoom"><span>W</span><span class="scale"><i id="lens"></i></span><span>T</span></div>
+      </div>
+      <div id="loading" role="status">Loading tape<span>…</span></div>
+    </div>
+    <div id="transport-zone">
+      <button id="reveal" aria-expanded="false" aria-controls="transport" aria-label="Show tape controls">Controls</button>
+      <div id="transport" role="group" aria-label="Tape controls" hidden>
+        <button id="play" aria-label="Pause" title="Pause (Space)"><span class="icon"></span></button>
+        <input type="range" id="scrub" min="0" max="45" step="0.01" value="0" aria-label="Tape position in seconds">
+        <button id="view" aria-label="Switch to road camera" title="Road camera (C)" aria-pressed="false"><span class="icon"></span></button>
+        <button id="sound" aria-label="Turn sound on" aria-pressed="false" title="Sound on (M)"><span class="icon"></span></button>
+        <button id="full" aria-label="Enter fullscreen" title="Fullscreen (F)"><span class="icon"></span></button>
+      </div>
+    </div>
+    <span class="sr-only" id="message" role="status"></span>
+    <noscript>This scene needs JavaScript to play.</noscript>
+  </main>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
